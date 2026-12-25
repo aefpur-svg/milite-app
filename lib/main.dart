@@ -211,9 +211,11 @@ class EmailLoginPage extends StatelessWidget {
 }
 
 // ============ HOME SEMENTARA (ROOM LAMA) ============
-class HomePage extends StatefulWidget {
+ class HomePage extends StatefulWidget {
   @override
-  class _HomePageState extends State<HomePage> {
+      State<HomePage> createState() => _HomePageState();
+    }
+ class _HomePageState extends State<HomePage> {
   int diamond = 1250;
   @override
   Widget build(BuildContext context) {
