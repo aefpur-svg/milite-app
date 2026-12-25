@@ -213,15 +213,21 @@ class EmailLoginPage extends StatelessWidget {
 // ============ HOME SEMENTARA (ROOM LAMA) ============
 class HomePage extends StatefulWidget {
   @override
-  _HomePageState createState() => _HomePageState();
-}
-class _HomePageState extends State<HomePage> {
+  class _HomePageState extends State<HomePage> {
   int diamond = 1250;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("MILITE - Lv.1"), backgroundColor: Colors.purple, actions: [Padding(padding: EdgeInsets.all(12), child: Row(children: [Icon(Icons.diamond, color: Colors.cyan), SizedBox(width: 4), Text("$diamond", style: TextStyle(fontWeight: FontWeight.bold))]))]),
-      body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Text("Berhasil Login! 🎉", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)), SizedBox(height: 12), Text("Room + Chat kita benerin habis ini ya!"), SizedBox(height: 20), ElevatedButton(onPressed: () {}, child: Text("Masuk Room Chill Vibes"))])),
+      appBar: AppBar(title: Text("MILITE - Lv.1"), backgroundColor: Colors.purple, actions: [Padding(padding: EdgeInsets.all(16), child: Text("💎 $diamond"))]),
+      body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Text("Berhasil Login! 🎉", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+        SizedBox(height: 20),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(backgroundColor: Colors.purple, padding: EdgeInsets.symmetric(horizontal: 40, vertical: 16)),
+          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => RoomChatPage())),
+          child: Text("MASUK ROOM OBROLAN 🔥", style: TextStyle(color: Colors.white, fontSize: 16)),
+        ),
+      ])),
     );
   }
-}
+  }
