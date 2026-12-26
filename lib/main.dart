@@ -31,7 +31,104 @@ class Home extends StatelessWidget {
     );
   }
 }
-class Profil extends StatelessWidget{final String nama;Profil({required this.nama});@override Widget build(BuildContext context){return Scaffold(appBar:AppBar(title:Text("Profil"),backgroundColor:Colors.purple),body:ListView(padding:EdgeInsets.all(16),children:[Center(child:Column(children:[CircleAvatar(radius:40,child:Text(nama[0])),Text(nama,style:TextStyle(fontSize:22,fontWeight:FontWeight.bold))])),Card(child:ListTile(leading:Icon(Icons.wallet),title:Text("Dompet"),subtitle:Text("Rp 0"))),Card(child:ListTile(leading:Icon(Icons.note),title:Text("Catatan Pesta"),subtitle:Text("Happy Christmas"))),Card(child:ListTile(leading:Icon(Icons.mic),title:Text("MASUK ROOM OBROLAN"),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>Room()))))])));}}
-class Paket extends StatelessWidget{@override Widget build(BuildContext context){return Scaffold(appBar:AppBar(title:Text("Paket Hak Istimewa")),body:ListView(children:[ListTile(leading:Icon(Icons.star,color:Colors.amber),title:Text("VIP - Rp 50.000")),ListTile(leading:Icon(Icons.star,color:Colors.orange),title:Text("SVIP - Rp 150.000")),ListTile(leading:Icon(Icons.diamond,color:Colors.cyan),title:Text("Bangsawan - Rp 500.000"))]));}}
-class Pesta extends StatelessWidget{@override Widget build(BuildContext context){return Scaffold(appBar:AppBar(title:Text("Live - Pesta"),backgroundColor:Colors.purple),body:ListView(children:[ListTile(leading:CircleAvatar(child:Text("M")),title:Text("MILKSHAKE MP3 AUDIO"),subtitle:Text("8 Orang - Live"),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>Room())))]));}}
-class Room extends StatelessWidget{@override Widget build(BuildContext context){return Scaffold(appBar:AppBar(title:Text("MILKSHAKE MP3 AUDIO"),backgroundColor:Colors.purple),body:Column(children:[Expanded(child:GridView.count(crossAxisCount:4,children:List.generate(8,(i)=>Card(child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[CircleAvatar(child:Text(i==0?"R":"${i+1}")),Text(i==0?"ROMPIS":"No ${i+1}")]))))),Container(padding:EdgeInsets.all(10),child:Row(children:[Expanded(child:TextField(decoration:InputDecoration(hintText:"Tulis pesan...",border:OutlineInputBorder()))),SizedBox(width:8),ElevatedButton(onPressed:(){},child:Text("GIF"))]))]));}}
+class Profil extends StatelessWidget {
+  final String nama;
+  Profil({required this.nama});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Profil"), backgroundColor: Colors.purple),
+      body: ListView(
+        padding: EdgeInsets.all(16),
+        children: [
+          Center(
+            child: Column(
+              children: [
+                CircleAvatar(radius: 40, child: Text(nama[0])),
+                Text(nama, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+              ],
+            ),
+          ),
+          Card(child: ListTile(leading: Icon(Icons.wallet), title: Text("Dompet"), subtitle: Text("Rp 0"))),
+          Card(child: ListTile(leading: Icon(Icons.note), title: Text("Catatan Pesta"), subtitle: Text("Happy Christmas"))),
+          Card(
+            child: ListTile(
+              leading: Icon(Icons.mic),
+              title: Text("MASUK ROOM OBROLAN"),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => Room())),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+class Paket extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Paket Hak Istimewa")),
+      body: ListView(
+        children: [
+          ListTile(leading: Icon(Icons.star, color: Colors.amber), title: Text("VIP - Rp 50.000")),
+          ListTile(leading: Icon(Icons.star, color: Colors.orange), title: Text("SVIP - Rp 150.000")),
+          ListTile(leading: Icon(Icons.diamond, color: Colors.cyan), title: Text("Bangsawan - Rp 500.000")),
+        ],
+      ),
+    );
+  }
+}
+class Pesta extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Live - Pesta"), backgroundColor: Colors.purple),
+      body: ListView(
+        children: [
+          ListTile(
+            leading: CircleAvatar(child: Text("M")),
+            title: Text("MILKSHAKE MP3 AUDIO"),
+            subtitle: Text("8 Orang - Live"),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => Room())),
+          ),
+        ],
+      ),
+    );
+  }
+}
+class Room extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("MILKSHAKE MP3 AUDIO"), backgroundColor: Colors.purple),
+      body: Column(
+        children: [
+          Expanded(
+            child: GridView.count(
+              crossAxisCount: 4,
+              children: List.generate(8, (i) => Card(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CircleAvatar(child: Text(i == 0 ? "R" : "${i + 1}")),
+                    Text(i == 0 ? "ROMPIS" : "No ${i + 1}"),
+                  ],
+                ),
+              )),
+            ),
+          ),
+          Container(
+            padding: EdgeInsets.all(10),
+            child: Row(
+              children: [
+                Expanded(child: TextField(decoration: InputDecoration(hintText: "Tulis pesan...", border: OutlineInputBorder()))),
+                SizedBox(width: 8),
+                ElevatedButton(onPressed: () {}, child: Text("GIF")),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
