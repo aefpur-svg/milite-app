@@ -315,4 +315,9 @@ class _RoomState extends State<Room> {
           IconButton(icon: Icon(Icons.card_giftcard, color: Colors.pink), onPressed: kirimGift),
           Expanded(child: TextField(controller: chatC, decoration: InputDecoration(hintText: "Tulis pesan...", border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)), contentPadding: EdgeInsets.symmetric(horizontal: 12)))),
           SizedBox(width: 6),
-          ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: Colors.purple), onPressed: () { if (chatC.text.isNotEmpty) { setState(() { chats.add("${widget.nama}: ${chatC.text}"); chatC.clear(); }); } }, child: Text("Kirim", style: Tex
+          ElevatedButton(onPressed: () { if (chatC.text.isNotEmpty) { setState(() { chats.add("${widget.nama}: ${chatC.text}"); chatC.clear(); }); } }, child: Text("Kirim")),
+                  ])),
+      ]),
+    );
+  }
+}
