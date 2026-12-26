@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "765569673252",
+    "project_id": "milite-1d1d6",
+    "storage_bucket": "milite-1d1d6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:765569673252:android:76f7537f55776929fd10b1",
+        "android_client_info": {
+          "package_name": "com.example.milkshake"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUjKeC_tvTPIfp1Grp3i4l7MnTEefDx0U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
